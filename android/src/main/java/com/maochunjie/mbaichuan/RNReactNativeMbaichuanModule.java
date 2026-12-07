@@ -72,7 +72,7 @@ public class RNReactNativeMbaichuanModule extends ReactContextBaseJavaModule {
      */
     @ReactMethod
     public void initSDK(final Promise p) {
-        AlibcTradeSDK.asyncInit(reactContext.getCurrentActivity().getApplication(), new AlibcTradeInitCallback() {
+        AlibcTradeSDK.init(reactContext.getCurrentActivity().getApplication(), new AlibcTradeInitCallback() {
             @Override
             public void onSuccess() {
                 WritableMap map = Arguments.createMap();
@@ -88,7 +88,7 @@ public class RNReactNativeMbaichuanModule extends ReactContextBaseJavaModule {
                 map.putString("code", Integer.toString(code));
                 p.resolve(map);
             }
-        });
+        }, AlibcTradeSDK.InitStrategy.INIT);
     }
 
     /**
